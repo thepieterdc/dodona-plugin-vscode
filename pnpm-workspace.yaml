@@ -1,3 +1,7 @@
 minimumReleaseAge: 1440
 allowBuilds:
     "@vscode/vsce-sign": true
+overrides:
+    glob: ">=14.0.6"
+    minimatch: ">=11.0.8"
+    "@azure/msal-node": ">=7.1.0"
