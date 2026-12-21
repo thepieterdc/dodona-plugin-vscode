@@ -314,7 +314,7 @@
     "oxfmt": "0.83.0",
     "oxlint": "1.97.0",
     "sinon": "22.1.0",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "packageManager": "pnpm@12.10.1"
 }
