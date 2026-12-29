@@ -62,35 +62,33 @@ export default class RootDataProvider implements TreeDataProvider<AbstractTreeIt
 
     private getRootItems(): Promise<AbstractTreeItem[]> {
         // Get the courses the user is subscribed to.
-        return (
-            execute(dodona => dodona.courses.subscribed)
-                // Sort courses & apply filters
-                .then(cs => {
-                    const subscribed = cs || [];
-                    const filtered = RootDataProvider.sortCourses(
-                        this.filterCourses(subscribed),
-                    );
-                    RootDataProvider.setEmptyState(
-                        filtered.length > 0
-                            ? ""
-                            : subscribed.length === 0
-                              ? "noCourses"
-                              : "filtered",
-                    );
-                    return filtered;
-                })
-                // Convert them to tree items.
-                .then(cs =>
-                    this.getYears(cs).map(
-                        y => new YearTreeItem(y, this.getCoursesForYear(y, cs)),
-                    ),
-                )
-                // Error handling.
-                .catch(() => {
-                    RootDataProvider.setEmptyState("error");
-                    return [];
-                })
-        );
+        return execute(dodona => dodona.courses.subscribed)
+            // Sort courses & apply filters
+            .then(cs => {
+                const subscribed = cs || [];
+                const filtered = RootDataProvider.sortCourses(
+                    this.filterCourses(subscribed),
+                );
+                RootDataProvider.setEmptyState(
+                    filtered.length > 0
+                        ? ""
+                        : subscribed.length === 0
+                          ? "noCourses"
+                          : "filtered",
+                );
+                return filtered;
+            })
+            // Convert them to tree items.
+            .then(cs =>
+                this.getYears(cs).map(
+                    y => new YearTreeItem(y, this.getCoursesForYear(y, cs)),
+                ),
+            )
+            // Error handling.
+            .catch(() => {
+                RootDataProvider.setEmptyState("error");
+                return [];
+            });
     }
 
     /**

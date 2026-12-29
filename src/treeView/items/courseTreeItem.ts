@@ -24,12 +24,10 @@ export class CourseTreeItem extends AbstractTreeItem {
 
     getChildren(): ProviderResult<AbstractTreeItem[]> {
         // Get the series in the course.
-        return (
-            execute(dodona => dodona.series.inCourse(this.course))
-                // Sort them by their order.
-                .then(ss => (ss && ss.sort((a, b) => a.order - b.order)) || [])
-                // Convert them to tree items.
-                .then(ss => ss.map(s => new SeriesTreeItem(s)))
-        );
+        return execute(dodona => dodona.series.inCourse(this.course))
+            // Sort them by their order.
+            .then(ss => (ss && ss.sort((a, b) => a.order - b.order)) || [])
+            // Convert them to tree items.
+            .then(ss => ss.map(s => new SeriesTreeItem(s)));
     }
 }
