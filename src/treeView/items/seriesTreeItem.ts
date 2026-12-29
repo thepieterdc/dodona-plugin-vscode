@@ -24,17 +24,13 @@ export class SeriesTreeItem extends AbstractTreeItem {
 
     getChildren(): ProviderResult<AbstractTreeItem[]> {
         // Get the activities in the series.
-        return (
-            execute(dodona => dodona.activities.inSeries(this.series))
-                // Convert them to tree items.
-                .then(
-                    as =>
-                        (as &&
-                            as.map(a =>
-                                createActivityTreeItem(a, this.series),
-                            )) ||
-                        [],
-                )
-        );
+        return execute(dodona => dodona.activities.inSeries(this.series))
+            // Convert them to tree items.
+            .then(
+                as =>
+                    (as &&
+                        as.map(a => createActivityTreeItem(a, this.series))) ||
+                    [],
+            );
     }
 }
